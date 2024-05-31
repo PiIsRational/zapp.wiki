@@ -1,0 +1,172 @@
+## Declarations
+
+### Name Declaration
+
+The top of each grammar has to declare its name 
+(which is the default name for generated parsers).
+
+Name Declarations have the format:
+```
+%% NAME GrammarName
+```
+The name of a grammar should be an identifier.
+
+### Top Declaration
+
+The Top Declaration is optional and can be used to import modules and write functions.
+
+Top Declarations are written as follows:
+```
+%% TOP
+const some_import = @import("some_module.zig");
+
+...
+%%
+```
+
+### Fields Declaration
+The Fields Declaration can be used to add fields to the parser struct.
+These can then be used in actions.
+
+The Fields Declaration is written as follows:
+```
+%% FIELDS
+value: usize,
+string: []const u8,
+
+...
+%%
+```
+
+## Rules
+
+The grammar is based on a sequence of rules of the form:
+
+```g4
+rule
+    = sequence_1
+    | sequence_2 
+    ...
+    | sequence_n
+    ;
+```
+
+This means that `rule` matches the first sequence that does not fail.
+
+## Sequences
+
+Sequences are made up of multiple expressions behind one another, 
+for example the following sequence:
+```
+expr_1 expr_2 ... expr_n
+```
+
+It succeeds if `exr_1` matches and `expr_2` is matched against the remaining 
+input after `expr_1` and also succeeds, and so on.
+
+The important thing is that a sequence should always contain at least one Expression.
+
+## Expressions
+
+Expressions are the core building blocks that make up the grammar and match test.
+There are a few main expressions:
+
+### String Expression
+
+The String match Expression matches a string, 
+it works with single quotes or double quotes.
+A string is made up of bytes which get matched sequentially.
+
+Examples would be:
+
+```zig
+"Hello\nWorld!\x12"
+```
+
+or
+
+```zig
+'single quotes'
+```
+
+### Class Expression
+
+A class matches only one character at a time, but it allows multiple characters at once,
+An example would be:
+```
+[a-zA-Z0-9_]
+```
+Which is made up of single character matches (`_`) and ranges (`a-z`, `A-Z`, `0-9`) 
+which match everything from the character left of the `-` to the character right of the `-` (including the both ends).
+
+Additionally characters can be defined more than once in a class (it serves no purpose but generates no error message).
+
+### Nonterminal Expression
+
+A Nonterminal Match is the case where the expression matches and fails exactly when a rule matches or fails
+
+An Example would be:
+```g4
+Top = Bottom ;
+
+Bottom = "Hello World" ;
+```
+
+Let's walk through the example. 
+The Rule `Bottom` Has only one sequence which has only on expression, which only accepts the string `Hello World`.
+`Top` also has just one sequence with one Expression, but this one is a nonterminal match to the Rule `bottom`.
+This means that `Top` and `Bottom` act exactly the same way. 
+
+### Grouping Expression
+
+A Grouping Expression contains a Sequence in Parentheses.
+An example would be:
+```g4
+Hello = ("Hello" [ \t] "World") ;
+```
+
+Which is Equivalent to:
+```g4
+Hello = "Hello" [ \t] "World" ;
+```
+
+### Epsilon Expression
+
+As Sequences have to contain at least one Expression there would be no way for them 
+to accept everything without consuming any character.
+
+Epsilon is used for that, it is represented by an `@`.
+
+An example would be:
+```g4
+Root = "Hello" @ [ ] @ "World" ;
+```
+
+Which is Equivalent to:
+```g4
+Root = "Hello" [ ] "World" ;
+```
+
+## Repetition Operators
+
+There Are some operators that can be added to Expressions to make them match more complex strings.
+
+### Star Operator
+
+The star operator means that the expression is matched repeatedly.
+An example would be:
+```g4
+Addition = [0-9] ('+' [0-9])* ;
+```
+
+Which matches all addition expressions with one digit natural numbers.
+
+It is exactly equivalent to:
+```g4
+Addition = [0-9] Repetition ; 
+
+Repetition
+    = '+' [0-9] Repetition
+    | @
+    ;
+```
