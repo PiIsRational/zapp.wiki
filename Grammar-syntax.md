@@ -19,7 +19,6 @@ Top Declarations are written as follows:
 ```
 %% TOP
 const some_import = @import("some_module.zig");
-
 ...
 %%
 ```
@@ -33,7 +32,6 @@ The Fields Declaration is written as follows:
 %% FIELDS
 value: usize,
 string: []const u8,
-
 ...
 %%
 ```
