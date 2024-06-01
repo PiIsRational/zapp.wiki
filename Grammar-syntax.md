@@ -79,7 +79,7 @@ An example would be:
 Which is made up of single character matches (`_`) and ranges (`a-z`, `A-Z`, `0-9`) 
 which match everything from the character left of the `-` to the character right of the `-` (including the both ends).
 
-> **_NOTE_** Some Pattern matching languages define `[^ ...]` (a class starting with a `^`) to invert the class. This is not the case here.
+> **_NOTE:_** Some Pattern matching languages define `[^ ...]` (a class starting with a `^`) to invert the class. This is not the case here.
 
 Additionally characters can be defined more than once in a class (it serves no purpose but generates no error message).
 
