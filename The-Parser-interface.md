@@ -3,10 +3,10 @@ After generating a parser it would be useful to use it.
 There are a few functions made available.
 The parser is a type function, that depends on the wanted parser configuration. 
 
-## Options
-
 The name of the function is per default the name of the grammar used to generate the parser 
 (it can be set to a static name at generation time with the `--name` option).
+
+## Options
 
 importing the parser works as follows:
 ```zig
