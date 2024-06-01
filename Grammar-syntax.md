@@ -268,7 +268,7 @@ simple comments:
 ```
 
 and transparent comments (with a `*`):
-```
+```zig
 //* This is a transparent comment.
 ``` 
 which have to be at the top level of the grammar (above `%% NAME`) and are added to the top of the generated parser by zapp.
