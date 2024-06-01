@@ -1,6 +1,4 @@
-## Declarations
-
-### Name Declaration
+## Name Declaration
 
 The top of each grammar has to declare its name 
 (which is the default name for generated parsers).
@@ -10,31 +8,6 @@ Name Declarations have the format:
 %% NAME GrammarName
 ```
 The name of a grammar should be an identifier.
-
-### Top Declaration
-
-The Top Declaration is optional and can be used to import modules and write functions.
-
-Top Declarations are written as follows:
-```
-%% TOP
-const some_import = @import("some_module.zig");
-...
-%%
-```
-
-### Fields Declaration
-The Fields Declaration can be used to add fields to the parser struct.
-These can then be used in actions.
-
-The Fields Declaration is written as follows:
-```
-%% FIELDS
-value: usize,
-string: []const u8,
-...
-%%
-```
 
 ## Rules
 
