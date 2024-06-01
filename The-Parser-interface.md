@@ -10,7 +10,7 @@ The name of the function is per default the name of the grammar used to generate
 
 importing the parser works as follows:
 ```zig
-const Parser = @import("parser.zig").Parser(.{}); // no nonstandard options
+const Parser = @import("parser.zig").Parser(.{}); // default options
 ``` 
 
 Per default the configuration can be left empty.  
