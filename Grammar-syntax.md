@@ -73,7 +73,7 @@ An example would be:
 Which is made up of single character matches (`_`) and ranges (`a-z`, `A-Z`, `0-9`) 
 which match everything from the character left of the `-` to the character right of the `-` (including the both ends).
 
-> **_NOTE_** Some Pattern matching languages define `[^ ...]` (a class starting with a `^`) to invert the class. This is Not the case here.
+> **_NOTE_** Some Pattern matching languages define `[^ ...]` (a class starting with a `^`) to invert the class. This is not the case here.
 
 Additionally characters can be defined more than once in a class (it serves no purpose but generates no error message).
 
@@ -136,6 +136,27 @@ Which is Equivalent to:
 ```g4
 Root = "Hello" [ ] "World" ;
 ```
+
+### Cut Operator
+
+The cut operator (denoted by a `^`) is fundamentally an Expression, with no operators allowed on it.
+it is used to change the backtracking path of the parser when in a sequence.
+
+For example:
+```g4
+Root 
+    = "Hello" ^ " World"
+    | @
+    ;
+```
+
+Would always accept if the cut operator was not there (because of the `@` as last sequence). 
+Because of the cut operator, if `"Hello"` is in the input but not `" World"`, `Root` would fail.
+
+So one could think of the cut operator as some sort of `if then else` (if "Hello" then " World" else @).
+
+The Cut operator helps for performance reasons as is creates less backtracking
+and can reduce memory consumption, as the memoization table is reset when the backtracking stack is empty.
 
 ## Repetition Operators
 
