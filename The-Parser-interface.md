@@ -3,6 +3,8 @@ After generating a parser it would be useful to use it.
 There are a few functions made available.
 The parser is a type function, that depends on the wanted parser configuration. 
 
+## Options
+
 The name of the function is per default the name of the grammar used to generate the parser 
 (it can be set to a static name at generation time with the `--name` option).
 
@@ -12,11 +14,21 @@ const Parser = @import("parser.zig").Parser(.{}); // no nonstandard options
 ``` 
 
 Per default the configuration can be left empty.  
-It allows to disable memoization with the `use_memo` field (`true` per default).  
-It also allows to set a limit to the parsing stack with the `stack_limit` field (`null` per default for unlimited stack).
+The Configuration struct:
+```zig
+pub const ParseOptions = struct {
+    /// make use of memoization (defaults to true)
+    use_memo: bool = true,
 
-To initialize the parser there is an `init(allocator: Allocator) !void` function.
-To deinitialize there is the corresponding `deinit()` method. 
+    /// set the limit to the parsing stack
+    /// per default it is unlimited
+    stack_limit: ?usize = null,
+};
+```
+
+is used to configure the parser at compile time.
+
+## Parsing
 
 Parsing is done with the parsing method `parse(chars: [:0]const u8) !ParseReturn` which takes in a null terminated string 
 (the reason for which null is not allowed to be matched in grammars).
@@ -43,6 +55,11 @@ const InferError = struct {
 The parse function can also return errors, 
 either `InputTooLarge` for inputs exeeding `parser_namespace.MaxInputSize` 
 or an allocator error from `std.mem.Allocator.Error`.
+
+## Other Functions
+
+To initialize the parser there is an `init(allocator: Allocator) !void` function.  
+To deinitialize there is the corresponding `deinit()` method. 
 
 To get Additional information from the parsing there is the `stats()` 
 method which can be called on the parser to get informations about divers memory consumption of the parser.
