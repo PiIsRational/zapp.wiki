@@ -51,6 +51,9 @@ rule
 
 This means that `rule` matches the first sequence that does not fail.
 
+The Grammar has to include at least one rule. 
+Additionally the rule declared on the top of the grammar will be seen as the Root and is matched by the generated parser.
+
 ## Sequences
 
 Sequences are made up of multiple expressions behind one another, 
