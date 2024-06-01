@@ -97,11 +97,27 @@ An example would be:
 Which is made up of single character matches (`_`) and ranges (`a-z`, `A-Z`, `0-9`) 
 which match everything from the character left of the `-` to the character right of the `-` (including the both ends).
 
+> **_NOTE_** Some Pattern matching languages define `[^ ...]` (a class starting with a `^`) to invert the class. This is Not the case here.
+
 Additionally characters can be defined more than once in a class (it serves no purpose but generates no error message).
+
+### Dot Expression
+
+The Dot Expression just accepts every character.
+
+for example:
+```g4
+Root = . ;
+```
+
+is equivalent to:
+```g4
+Root = [\x01-\xff] ;
+```
 
 ### Nonterminal Expression
 
-A Nonterminal Match is the case where the expression matches and fails exactly when a rule matches or fails
+A Nonterminal Expression is the case where the expression matches and fails exactly when a rule matches or fails.
 
 An Example would be:
 ```g4
@@ -151,7 +167,7 @@ There Are some operators that can be added to Expressions to make them match mor
 
 ### Star Operator
 
-The star operator means that the expression is matched repeatedly.
+The star operator means that the expression is matched repeatedly zero or more times.
 An example would be:
 ```g4
 Addition = [0-9] ('+' [0-9])* ;
@@ -168,3 +184,74 @@ Repetition
     | @
     ;
 ```
+
+### Plus Operator
+
+The Plus Operator means that the expression is matched one or more times.
+For example:
+```g4
+Hello = "Hello"+ ;
+```
+
+is equivalent to:
+```g4
+Hello = "Hello" "Hello"* ;
+```
+
+### Question Operator
+
+The Question Operator means that the expression is matched zero or one time.
+For example:
+```g4
+Greeting = "Hello" " World"? ;
+```
+
+is equivalent to:
+```g4
+Greeting = "Hello" World ;
+
+World 
+    = " World"
+    | @
+    ;
+```
+
+> **_NOTE:_** `World` could not be written with the two operators inverted as it would alway accept `@` and never match `" World"`
+
+## Lookahead Operators
+
+A Lookahead Operator on an expression means it will not consume the text it matches.
+
+### Positive Lookahead
+
+Positive Lookahead means (symbolized by an `&`) means that the expression it operates on will have to match the text to not fail, but will not consume it.
+
+For example:
+```g4
+Root = &"Hello" FollowUp;
+
+FollowUp 
+    = "Hello to you"
+    | "Hello World"
+    | "How Are You"
+    ; 
+```
+
+`Root` will never accept `"How Are You"` because of the Positive lookahead that Would Fail if the start of the parsed string is not `Hello`.
+
+### Negative Lookahead
+
+Negative Lookahead (symbolized with a `!`) is the inverse of positive lookahead, so it accepts iff the expression fails. 
+
+For example if we modified the last example:
+```g4
+Root = !"Hello" FollowUp;
+
+FollowUp 
+    = "Hello to you"
+    | "Hello World"
+    | "How Are You"
+    ; 
+```
+
+Then `Root` would only accepts the input `How Are You` because it fails on `Hello`.
