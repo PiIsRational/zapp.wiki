@@ -43,7 +43,13 @@ The important thing is that a sequence should always contain at least one Expres
 ## Expressions
 
 Expressions are the core building blocks that make up the grammar and match test.
-There are a few main expressions:
+
+#### Character Notation
+
+A character in zapp is the same thing as a zig character.
+* it accepts any byte (except zero)
+* it supports common escape sequences (`\n`, `\t`, `\r`)
+* it supports hexadecimals (`\xNN` like in zig) except for `\x00`
 
 ### String Expression
 
@@ -252,3 +258,17 @@ FollowUp
 ```
 
 Then `Root` would only accepts the input `How Are You` because it fails on `Hello`.
+
+## Comments
+
+In zapp there are two types of simgle-line comments, 
+simple comments:
+```g4
+// some string
+```
+
+and transparent comments (with a `*`):
+```
+//* This is a transparent comment.
+``` 
+which have to be at the top level of the grammar (above `%% NAME`) and are added to the top of the generated parser by zapp.
