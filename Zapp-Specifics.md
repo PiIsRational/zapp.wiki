@@ -62,6 +62,8 @@ one can generate the ir with `zapp gen --verbose-ir=true` and then when benchmar
 The flag shows the maximal memoization table size and the rule in which the memoization table was reset.
 Generally the missing cut operator is somewhere near this rule (in this case it is the rule number or the `(%n)` in the ir).
 
+> **_NOTE:_** the generated zig code can be found in `zig-out/gen/<parser-name>.zig`
+
 ## Testing Zapp
 
 to test zapp just call:
@@ -72,6 +74,8 @@ to test zapp just call:
 In zapp there are two kinds of tests, basic tests (there are currently none) and grammar tests.
 basic tests are just normal unit test, whereas grammar tests define a grammar and test the generated parser to the grammar.
 
+> **_NOTE:_** the generated zig code for the grammar tests `zig-out/gen/<testdir-name>.zig`
+
 ### Add a new Grammar Test
 
 1. add the folder for the new test in the `./test/` directory
@@ -79,4 +83,3 @@ basic tests are just normal unit test, whereas grammar tests define a grammar an
 3. create the grammar for the new test (depending on what you want to test) the grammar has to be called `grammar.peg`
 4. add the `main.zig` in which the test will be run. To get the parser use `@import("parser")` and get the parser (it will have the grammar name).
 5. write the tests for the grammar in `main.zig`
-
