@@ -27,6 +27,9 @@ This means that `rule` matches the first sequence that does not fail.
 The Grammar has to include at least one rule. 
 Additionally the rule declared on the top of the grammar will be seen as the Root and is matched by the generated parser.
 
+> **_NOTE:_** per default the generated parser will not fail if it finds an error, as it is not forced to match the full text. 
+The solution for that is to add `!.` as a last rule.
+
 ## Sequences
 
 Sequences are made up of multiple expressions behind one another, 
