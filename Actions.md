@@ -179,7 +179,7 @@ As: usize = 'a'+ { $0.len } ;
 
 if for some reason an action detects something failed, it can make the parser fail calling the method:
 ```zig
-fn fail(self: @This(), msg: []const u8, err: ?anyerror) void
+fn fail(self: *@This(), msg: []const u8, err: ?anyerror) void
 ```
 
 with a message to describe what failed and potentially the error that caused the failing.
