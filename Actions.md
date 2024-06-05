@@ -184,5 +184,5 @@ fn fail(self: @This(), msg: []const u8, err: ?anyerror) void
 
 with a message to describe what failed and potentially the error that caused the failing.
 
-if some action fails and returns an error because if a `try` there is standard way for the parser to return that error 
+if some action fails and returns an error because of a `try`, there is standard way for the parser to return that error 
 (the error message will be worse though).
