@@ -21,8 +21,7 @@ Because of the memoization table, the parser has a very large memory consumption
 For this reason packrat parsers do not work well for very large files of flat data.
 They start to make sense for complicated grammars of human generated code (because the files are generally smaller).
 
-Additionally they do not need a tokenizer (which is not implemented for zapp). 
-For this reason the Grammar can contain ambiguous tokens.
+Additionally they do not need a tokenizer, which means that the Grammar can contain ambiguous tokens.
 
 ## Parser Expression Grammars
 
