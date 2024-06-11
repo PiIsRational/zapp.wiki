@@ -23,6 +23,11 @@ pub const ParseOptions = struct {
     /// set the limit to the parsing stack
     /// per default it is unlimited
     stack_limit: ?usize = null,
+
+    /// the number of chunks used in the memoization table
+    /// (based on https://bford.info/pub/lang/thesis.pdf)
+    /// per default calculated depending on the amount of rules
+    chunks: ?usize = null,
 };
 ```
 
