@@ -9,6 +9,7 @@ the gen command supports some options:
 * `--name` sets the name of the generated parser
 * `--verbose-ir` prints the zapp pir after canonicalization and inlining.
 * `--inline` toggles inlining (if disabled the parser is smaller).
+> **_NOTE:_** If inlining is disabeled, the cut operator will not properly work and be disabeled in some places
 
 ## Bench/Test a grammar
 
