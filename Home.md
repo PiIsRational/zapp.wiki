@@ -15,7 +15,7 @@ left recursions are not allowed in grammars.
 
 This results in an $O(n)$ time complexity guarantee
 (compared to $O(k^n)$ for the variant without $k$ being the amount of sequences of the largest rule). 
-Because of the memoization table, the parser has a very large memory consumption ($O(n*k)$ where k is the number of rules).
+Because of the memoization table, the parser has a very large memory consumption ($O(n \cdot k)$ where k is the number of rules).
 > **_NOTE:_** in some case because of the way the grammar is structured memoization can be disabled (see [parser interface](The-Parser-interface#options))
 
 For this reason packrat parsers do not work well for very large files of flat data.
