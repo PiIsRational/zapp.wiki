@@ -60,6 +60,8 @@ const some_import = @import("some_module.zig");
 %%
 ```
 
+> **_NOTE:_** the standard library is accessible without needing to import it (as `std`).
+
 ### Fields Declaration
 The Fields Declaration can be used to add fields to the parser struct (which can be called using `self`).
 The fields added this way are initialized to `undefined`.
@@ -142,9 +144,9 @@ The `*` and `+` act exactly the same way, they return a `std.ArrayList()` of the
 
 > **_NOTE:_** the allocator of the lists is the parser allocator and is accessible through `self.allocator`.
 
-There is one weird part, because of the way the repetition operators are structured they will contain the matched values in reverse order.
-In some cases this is not really a problem, in others it is n0ot that useful.
-For this reason there is the function `invert(T: type, []T) []T` to invert the slice of the list.
+There is one weird part, because of the way the repetition operators are structured the resulting lists will contain the matched values in 
+reverse order.
+In some cases this is not a problem, in others it is not that useful. In such cases it is recommended to use `std.mem.reverse`.
 
 an example would be:
 ```g4
